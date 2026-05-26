@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.shahmeer.meeting-bird-fetch</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>"$HOME/.claude/scripts/meeting-bird-fetch.sh"</string>
+    </array>
+
+    <!-- Every 15 minutes. macOS will retry on next wake if asleep at trigger time. -->
+    <key>StartInterval</key>
+    <integer>900</integer>
+
+    <!-- Run on load so we have a fresh cache immediately. -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/shahmeer.s.khan/.claude/logs/meeting-bird/launchd.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/shahmeer.s.khan/.claude/logs/meeting-bird/launchd.err.log</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/shahmeer.s.khan</string>
+</dict>
+</plist>
